@@ -1,0 +1,79 @@
+# ─── Secrets ─────────────────────────────────────────────────────────────────
+.env
+.env.local
+.env.*.local
+
+# ─── Personal Config (has email, phone, personal info) ───────────────────────
+config.json
+
+# ─── Claude Code (local-only overrides) ──────────────────────────────────────
+.claude/settings.local.json
+CLAUDE.local.md
+
+# ─── Dependencies ─────────────────────────────────────────────────────────────
+node_modules/
+.pnp
+.pnp.js
+.yarn/
+
+# ─── Build Output ─────────────────────────────────────────────────────────────
+dist/
+build/
+out/
+*.js.map
+*.d.ts.map
+
+# ─── TypeScript ───────────────────────────────────────────────────────────────
+*.tsbuildinfo
+
+# ─── Playwright ───────────────────────────────────────────────────────────────
+test-results/
+playwright-report/
+playwright/.cache/
+
+# ─── Job Data (runtime state — not source code) ───────────────────────────────
+jobs/discovered.json
+jobs/applications.json
+
+# ─── Resume Cache ─────────────────────────────────────────────────────────────
+resume/.parsed-cache.json
+
+# ─── PM2 Daemon ───────────────────────────────────────────────────────────────
+.pm2/
+ecosystem.config.js.bak
+
+# ─── Logs ─────────────────────────────────────────────────────────────────────
+*.log
+logs/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+lerna-debug.log*
+claude-progress.txt
+
+# ─── OS ───────────────────────────────────────────────────────────────────────
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+Desktop.ini
+
+# ─── Editor ───────────────────────────────────────────────────────────────────
+.vscode/settings.json
+.vscode/launch.json
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# ─── Temp Files ───────────────────────────────────────────────────────────────
+*.tmp
+*.temp
+*.bak
+*.swp
+*~

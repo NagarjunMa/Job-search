@@ -1,0 +1,208 @@
+[
+  {
+    "job": {
+      "title": "Direct URL Application",
+      "company": "jobs.ashbyhq.com",
+      "url": "https://jobs.ashbyhq.com/hadrian-automation/ec8cc324-bca9-4f27-812b-70416d6340a4",
+      "applyUrl": "https://jobs.ashbyhq.com/hadrian-automation/ec8cc324-bca9-4f27-812b-70416d6340a4",
+      "salary": "N/A",
+      "location": "N/A",
+      "country": "N/A",
+      "region": "north_america",
+      "techStack": [],
+      "description": "",
+      "keyPoints": [],
+      "atsType": "ashby",
+      "resumeType": "fullstack"
+    },
+    "resumeFile": "/Users/nagarjunmallesh/Desktop/projects/startup-ideas/job-application/resume/fullstack/NagarjunMallesh.pdf",
+    "appliedAt": "2026-04-08T04:58:19.411Z",
+    "status": "applied"
+  },
+  {
+    "job": {
+      "title": "Direct URL Application",
+      "company": "jobs.ashbyhq.com",
+      "url": "https://jobs.ashbyhq.com/chaidiscovery/49557cff-8121-4a6d-bfa3-83f2fabe080f",
+      "applyUrl": "https://jobs.ashbyhq.com/chaidiscovery/49557cff-8121-4a6d-bfa3-83f2fabe080f",
+      "salary": "N/A",
+      "location": "N/A",
+      "country": "N/A",
+      "region": "north_america",
+      "techStack": [],
+      "description": "",
+      "keyPoints": [],
+      "atsType": "ashby",
+      "resumeType": "fullstack"
+    },
+    "resumeFile": "/Users/nagarjunmallesh/Desktop/projects/startup-ideas/job-application/resume/fullstack/NagarjunMallesh.pdf",
+    "appliedAt": "2026-04-08T05:16:20.963Z",
+    "status": "applied"
+  },
+  {
+    "job": {
+      "title": "Direct URL Application",
+      "company": "jobs.ashbyhq.com",
+      "url": "https://jobs.ashbyhq.com/chaidiscovery/64fcb54e-d008-4551-858a-5c0f3b48f270",
+      "applyUrl": "https://jobs.ashbyhq.com/chaidiscovery/64fcb54e-d008-4551-858a-5c0f3b48f270",
+      "salary": "N/A",
+      "location": "N/A",
+      "country": "N/A",
+      "region": "north_america",
+      "techStack": [],
+      "description": "",
+      "keyPoints": [],
+      "atsType": "ashby",
+      "resumeType": "fullstack"
+    },
+    "resumeFile": "/Users/nagarjunmallesh/Desktop/projects/startup-ideas/job-application/resume/fullstack/NagarjunMallesh.pdf",
+    "appliedAt": "2026-04-08T05:21:16.888Z",
+    "status": "applied"
+  },
+  {
+    "job": {
+      "title": "Direct URL Application",
+      "company": "jobs.ashbyhq.com",
+      "url": "https://jobs.ashbyhq.com/chaidiscovery/16c7c2b9-1bb4-4bea-84be-2eadf913843f",
+      "applyUrl": "https://jobs.ashbyhq.com/chaidiscovery/16c7c2b9-1bb4-4bea-84be-2eadf913843f",
+      "salary": "N/A",
+      "location": "N/A",
+      "country": "N/A",
+      "region": "north_america",
+      "techStack": [],
+      "description": "",
+      "keyPoints": [],
+      "atsType": "ashby",
+      "resumeType": "fullstack"
+    },
+    "resumeFile": "/Users/nagarjunmallesh/Desktop/projects/startup-ideas/job-application/resume/fullstack/NagarjunMallesh.pdf",
+    "appliedAt": "2026-04-08T05:21:16.888Z",
+    "status": "applied"
+  },
+  {
+    "job": {
+      "title": "Direct URL Application",
+      "company": "careers.airbnb.com",
+      "url": "https://careers.airbnb.com/positions/7783175/?gh_src",
+      "applyUrl": "https://careers.airbnb.com/positions/7783175/?gh_src",
+      "salary": "N/A",
+      "location": "N/A",
+      "country": "N/A",
+      "region": "north_america",
+      "techStack": [],
+      "description": "",
+      "keyPoints": [],
+      "atsType": "generic",
+      "resumeType": "fullstack"
+    },
+    "resumeFile": "/Users/nagarjunmallesh/Desktop/projects/startup-ideas/job-application/resume/fullstack/NagarjunMallesh.pdf",
+    "appliedAt": "2026-04-08T06:01:11.180Z",
+    "status": "failed",
+    "errorMessage": "Submit button not found on generic form"
+  },
+  {
+    "job": {
+      "title": "Direct URL Application",
+      "company": "careers.airbnb.com",
+      "url": "https://careers.airbnb.com/positions/7783175/?gh_src",
+      "applyUrl": "https://careers.airbnb.com/positions/7783175/?gh_src",
+      "salary": "N/A",
+      "location": "N/A",
+      "country": "N/A",
+      "region": "north_america",
+      "techStack": [],
+      "description": "",
+      "keyPoints": [],
+      "atsType": "greenhouse",
+      "resumeType": "fullstack"
+    },
+    "resumeFile": "/Users/nagarjunmallesh/Desktop/projects/startup-ideas/job-application/resume/fullstack/NagarjunMallesh.pdf",
+    "appliedAt": "2026-04-08T06:02:14.498Z",
+    "status": "failed",
+    "errorMessage": "Submit clicked but no confirmation detected — possible validation error or missing required field"
+  },
+  {
+    "job": {
+      "title": "Direct URL Application",
+      "company": "careers.airbnb.com",
+      "url": "https://careers.airbnb.com/positions/7783175/?gh_src",
+      "applyUrl": "https://careers.airbnb.com/positions/7783175/?gh_src",
+      "salary": "N/A",
+      "location": "N/A",
+      "country": "N/A",
+      "region": "north_america",
+      "techStack": [],
+      "description": "",
+      "keyPoints": [],
+      "atsType": "greenhouse",
+      "resumeType": "fullstack"
+    },
+    "resumeFile": "/Users/nagarjunmallesh/Desktop/projects/startup-ideas/job-application/resume/fullstack/NagarjunMallesh.pdf",
+    "appliedAt": "2026-04-08T06:03:55.015Z",
+    "status": "failed",
+    "errorMessage": "Submit clicked but no confirmation detected — possible validation error or missing required field"
+  },
+  {
+    "job": {
+      "title": "Direct URL Application",
+      "company": "careers.airbnb.com",
+      "url": "https://careers.airbnb.com/positions/7783175/?gh_src",
+      "applyUrl": "https://careers.airbnb.com/positions/7783175/?gh_src",
+      "salary": "N/A",
+      "location": "N/A",
+      "country": "N/A",
+      "region": "north_america",
+      "techStack": [],
+      "description": "",
+      "keyPoints": [],
+      "atsType": "greenhouse",
+      "resumeType": "fullstack"
+    },
+    "resumeFile": "/Users/nagarjunmallesh/Desktop/projects/startup-ideas/job-application/resume/fullstack/NagarjunMallesh.pdf",
+    "appliedAt": "2026-04-08T06:05:55.441Z",
+    "status": "failed",
+    "errorMessage": "Submit button not found — form may require additional fields or login"
+  },
+  {
+    "job": {
+      "title": "Direct URL Application",
+      "company": "careers.airbnb.com",
+      "url": "https://careers.airbnb.com/positions/7783175/?gh_src",
+      "applyUrl": "https://careers.airbnb.com/positions/7783175/?gh_src",
+      "salary": "N/A",
+      "location": "N/A",
+      "country": "N/A",
+      "region": "north_america",
+      "techStack": [],
+      "description": "",
+      "keyPoints": [],
+      "atsType": "greenhouse",
+      "resumeType": "fullstack"
+    },
+    "resumeFile": "/Users/nagarjunmallesh/Desktop/projects/startup-ideas/job-application/resume/fullstack/NagarjunMallesh.pdf",
+    "appliedAt": "2026-04-08T06:07:40.711Z",
+    "status": "failed",
+    "errorMessage": "Submit button not found — form may require additional fields or login"
+  },
+  {
+    "job": {
+      "title": "Direct URL Application",
+      "company": "careers.airbnb.com",
+      "url": "https://careers.airbnb.com/positions/7783175/?gh_src",
+      "applyUrl": "https://careers.airbnb.com/positions/7783175/?gh_src",
+      "salary": "N/A",
+      "location": "N/A",
+      "country": "N/A",
+      "region": "north_america",
+      "techStack": [],
+      "description": "",
+      "keyPoints": [],
+      "atsType": "greenhouse",
+      "resumeType": "fullstack"
+    },
+    "resumeFile": "/Users/nagarjunmallesh/Desktop/projects/startup-ideas/job-application/resume/fullstack/NagarjunMallesh.pdf",
+    "appliedAt": "2026-04-08T06:10:45.156Z",
+    "status": "failed",
+    "errorMessage": "Submit button not found — form may require additional fields or login"
+  }
+]
