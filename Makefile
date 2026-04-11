@@ -1,8 +1,8 @@
 .DEFAULT_GOAL := help
 
-.PHONY: install setup typecheck dry-run discover apply apply-url \
+.PHONY: install setup typecheck harvest reset-portals dry-run discover apply apply-url \
         daemon-start daemon-stop daemon-restart daemon-status daemon-logs \
-        clean help
+        reset-data clean help
 
 install: ## Install dependencies and Playwright browser
 	npm install
@@ -13,6 +13,13 @@ setup: install ## Alias for install
 
 typecheck: ## Run TypeScript type checker
 	npx tsc --noEmit
+
+harvest: ## Probe YC companies and refresh verified ATS portal list
+	npm run harvest
+
+reset-portals: ## Delete verified-portals.json (force re-harvest next run)
+	rm -f data/verified-portals.json
+	@echo "✓ data/verified-portals.json deleted. Run 'make harvest' to rebuild."
 
 dry-run: ## Discover jobs and print them — no Notion push, no applications
 	npm run dry-run
@@ -47,6 +54,10 @@ daemon-status: ## Show daemon health and PID
 daemon-logs: ## Tail live daemon logs
 	npm run daemon:logs
 
+reset-data: ## Clear local job cache (run before fresh discovery cycle)
+	echo "[]" > jobs/discovered.json
+	@echo "✓ Local cache cleared. Delete old Notion entries manually in Notion UI."
+
 clean: ## Remove compiled output and parse cache
 	rm -rf dist/
 	rm -f resume/.parsed-cache.json
@@ -60,10 +71,12 @@ help: ## Show this help message
 	@echo ""
 	@echo "Quick start:"
 	@echo "  1. make install"
-	@echo "  2. Fill config.json with your info"
+	@echo "  2. Fill config.json + create .env with Notion credentials"
 	@echo "  3. Add resumes to resume/{ai,fullstack,india}/"
-	@echo "  4. make dry-run      (test discovery)"
-	@echo "  5. make discover     (push to Notion)"
-	@echo "  6. make daemon-start (enable daily cron)"
+	@echo "  4. make harvest      (probe 3,930 YC companies — run weekly)"
+	@echo "  5. make dry-run      (test discovery — no Notion push)"
+	@echo "  6. make reset-data   (clear old cache, if needed)"
+	@echo "  7. make discover     (push curated jobs to Notion)"
+	@echo "  8. make daemon-start (enable daily 3 AM cron)"
 	@echo ""
 	@echo "For details, see README.md"

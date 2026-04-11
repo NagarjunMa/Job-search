@@ -13,8 +13,9 @@ module.exports = {
       restart_delay: 5000,
       env: {
         NODE_ENV: 'production',
-        // ANTHROPIC_API_KEY is read from your shell environment
-        // Set it permanently: echo 'export ANTHROPIC_API_KEY=sk-ant-...' >> ~/.zshrc
+        ...process.env,
+        // Inherits HOME, PATH, ANTHROPIC_API_KEY, and .env vars (Notion token, etc)
+        // so Claude CLI auth works at cron time
       },
       log_file: '/Users/nagarjunmallesh/Desktop/projects/startup-ideas/job-application/logs/combined.log',
       out_file: '/Users/nagarjunmallesh/Desktop/projects/startup-ideas/job-application/logs/out.log',

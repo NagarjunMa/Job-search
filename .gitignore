@@ -34,6 +34,7 @@ playwright/.cache/
 # ─── Job Data (runtime state — not source code) ───────────────────────────────
 jobs/discovered.json
 jobs/applications.json
+data/verified-portals.json
 
 # ─── Resume Cache ─────────────────────────────────────────────────────────────
 resume/.parsed-cache.json

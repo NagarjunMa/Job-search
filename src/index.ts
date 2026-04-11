@@ -12,8 +12,8 @@ import { GenericApplicator } from './applicators/generic';
 import { scoreJob } from './ats-scorer';
 import { loadDiscovered, saveDiscovered } from './job-store';
 import { pushToNotion, getExistingApplyUrls } from './notion-exporter';
-import { evaluateJobWithClaude } from './claude-evaluator';
-import type { Job, Config, ResumeData, ApplicationResult, JobEvaluation } from './types';
+import { evaluateJobWithClaude, evaluateJobWithClaudeAsync, warmUpClaude } from './claude-evaluator';
+import type { Job, Config, ResumeData, ApplicationResult, JobEvaluation, ClaudeEvaluation } from './types';
 
 async function applyToJob(job: Job, config: Config): Promise<ApplicationResult> {
   const resume = await getResume(job.resumeType);
@@ -126,6 +126,18 @@ async function runDiscoverCycle(config: Config): Promise<void> {
   console.log(`[discover] Starting discovery run — ${new Date().toISOString()}`);
   console.log('='.repeat(60));
 
+  // Warm up Claude CLI before processing jobs (ensures session is active)
+  console.log('[discover] Warming up Claude CLI...');
+  const claudeReady = warmUpClaude(config.claude_bin);
+  if (!claudeReady) {
+    console.error('[discover] ❌ Claude CLI is not available. Possible fixes:');
+    console.error('   1. Run "claude" in terminal to activate session');
+    console.error('   2. Check ANTHROPIC_API_KEY is set: env | grep ANTHROPIC');
+    console.error('   3. Restart pm2 daemon: npm run daemon:restart');
+    return;
+  }
+  console.log('[discover] ✓ Claude CLI ready');
+
   const jobs = await discoverJobs(config, false); // enrich=true for description+techStack
   console.log(`[discover] ${jobs.length} jobs discovered from portals`);
 
@@ -149,18 +161,35 @@ async function runDiscoverCycle(config: Config): Promise<void> {
     return;
   }
 
-  // PHASE 3: Claude semantic evaluation — human-like reasoning
-  console.log(`[discover] Evaluating ${newJobs.length} jobs with Claude (semantic reasoning)...`);
+  // PHASE 3: Claude semantic evaluation — parallel batch processing
+  console.log(`[discover] Evaluating ${newJobs.length} jobs with Claude (5 at a time)...`);
 
-  const claudeEvaluations: Array<{job: Job, evaluation: typeof import('./claude-evaluator').evaluateJobWithClaude extends (...args: any[]) => infer R ? R : never}> = [];
-  for (let i = 0; i < newJobs.length; i++) {
-    const job = newJobs[i];
-    const resume = await getResume(job.resumeType);
-    const evaluation = evaluateJobWithClaude(job, resume, config.claude_bin);
-    claudeEvaluations.push({ job, evaluation });
+  const EVAL_CONCURRENCY = 5;
+  const claudeEvaluations: Array<{job: Job, evaluation: ClaudeEvaluation}> = [];
 
-    const icon = evaluation.keep ? '✓' : '✗';
-    console.log(`[discover]   ${icon} ${evaluation.score}/10 [${evaluation.domain}] ${job.title} — ${evaluation.reason}`);
+  for (let i = 0; i < newJobs.length; i += EVAL_CONCURRENCY) {
+    const batch = newJobs.slice(i, i + EVAL_CONCURRENCY);
+    console.log(`[discover] Evaluating batch ${Math.ceil((i + 1) / EVAL_CONCURRENCY)}/${Math.ceil(newJobs.length / EVAL_CONCURRENCY)}`);
+
+    // Get resumes for batch once
+    const batchResumes = await Promise.all(
+      batch.map(job => getResume(job.resumeType)),
+    );
+
+    // Evaluate in parallel
+    const batchEvaluations = await Promise.all(
+      batch.map((job, idx) =>
+        evaluateJobWithClaudeAsync(job, batchResumes[idx], config.claude_bin),
+      ),
+    );
+
+    // Log results
+    batchEvaluations.forEach((evaluation, idx) => {
+      const job = batch[idx];
+      const icon = evaluation.keep ? '✓' : '✗';
+      console.log(`[discover]   ${icon} ${evaluation.score}/10 [${evaluation.domain}] ${job.title} — ${evaluation.reason}`);
+      claudeEvaluations.push({ job, evaluation });
+    });
   }
 
   // Keep only jobs Claude approved
@@ -236,14 +265,14 @@ async function main(): Promise<void> {
   }
 
   if (mode === 'cron') {
-    // 1AM EST = 06:00 UTC
-    const cronExpression = config.schedule?.cron || '0 6 * * *';
+    // 8AM UTC = 3AM EST
+    const cronExpression = config.schedule?.cron || '0 8 * * *';
     console.log(`[main] Starting cron daemon — schedule: "${cronExpression}" (UTC)`);
-    console.log('[main] 06:00 UTC = 01:00 AM EST');
+    console.log('[main] 08:00 UTC = 03:00 AM EST');
 
     cron.schedule(cronExpression, async () => {
       try {
-        await runApplicationCycle(config, config.dry_run ?? false);
+        await runDiscoverCycle(config);
       } catch (err) {
         console.error('[cron] Run failed:', err);
       }

@@ -82,6 +82,7 @@ export interface Job {
   keyPoints: string[];
   atsType: AtsType;
   resumeType: ResumeType;
+  founderName?: string;  // Set for WAAS jobs — the person who posted
 }
 
 export interface ClaudeEvaluation {

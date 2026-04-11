@@ -10,6 +10,7 @@
     "dry-run": "ts-node src/index.ts --mode=dry-run",
     "discover": "ts-node src/index.ts --mode=discover",
     "apply:url": "ts-node src/index.ts --mode=apply --url",
+    "harvest": "ts-node src/harvester/yc.ts",
     "daemon:start": "pm2 start ecosystem.config.js",
     "daemon:stop": "pm2 stop job-application-cron",
     "daemon:restart": "pm2 restart job-application-cron",

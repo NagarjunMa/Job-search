@@ -27,23 +27,32 @@ export async function pushToNotion(
     try {
       const resumeTypeCapitalized = ev.job.resumeType.charAt(0).toUpperCase() + ev.job.resumeType.slice(1);
 
+      const pageProperties: Record<string, any> = {
+        Name: { title: [{ text: { content: ev.job.title } }] },
+        Company: { rich_text: [{ text: { content: ev.job.company } }] },
+        Score: { number: ev.atsScore },
+        Grade: { select: { name: ev.atsGrade } } as any, // color is optional in API
+        Region: { select: { name: REGION_LABELS[ev.job.region] || ev.job.region } },
+        Location: { rich_text: [{ text: { content: ev.job.location || 'N/A' } }] },
+        Salary: { rich_text: [{ text: { content: ev.job.salary || 'N/A' } }] },
+        Resume: { select: { name: resumeTypeCapitalized } },
+        'Tech Stack': { multi_select: ev.job.techStack.slice(0, 5).map(t => ({ name: t })) },
+        'Missing Skills': { multi_select: ev.missingKeywords.slice(0, 4).map(m => ({ name: m })) },
+        'Apply Link': { url: ev.job.applyUrl },
+        Applied: { checkbox: false },
+        'Discovered At': { date: { start: ev.scoredAt.split('T')[0] } },
+      };
+
+      // Add Founder field if present (WAAS jobs only)
+      if (ev.job.founderName) {
+        pageProperties['Founder'] = {
+          rich_text: [{ text: { content: ev.job.founderName } }],
+        };
+      }
+
       const page = await notion.pages.create({
         parent: { database_id: databaseId },
-        properties: {
-          Name: { title: [{ text: { content: ev.job.title } }] },
-          Company: { rich_text: [{ text: { content: ev.job.company } }] },
-          Score: { number: ev.atsScore },
-          Grade: { select: { name: ev.atsGrade } } as any, // color is optional in API
-          Region: { select: { name: REGION_LABELS[ev.job.region] || ev.job.region } },
-          Location: { rich_text: [{ text: { content: ev.job.location || 'N/A' } }] },
-          Salary: { rich_text: [{ text: { content: ev.job.salary || 'N/A' } }] },
-          Resume: { select: { name: resumeTypeCapitalized } },
-          'Tech Stack': { multi_select: ev.job.techStack.slice(0, 5).map(t => ({ name: t })) },
-          'Missing Skills': { multi_select: ev.missingKeywords.slice(0, 4).map(m => ({ name: m })) },
-          'Apply Link': { url: ev.job.applyUrl },
-          Applied: { checkbox: false },
-          'Discovered At': { date: { start: ev.scoredAt.split('T')[0] } },
-        },
+        properties: pageProperties,
       });
       pageIds.push(page.id);
       console.log(`[notion] ✓ Added: ${ev.job.title} @ ${ev.job.company} (${ev.atsGrade} ${ev.atsScore}/10)`);
